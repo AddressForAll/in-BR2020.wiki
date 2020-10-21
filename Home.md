@@ -1,0 +1,1 @@
+vide menu ao lado
