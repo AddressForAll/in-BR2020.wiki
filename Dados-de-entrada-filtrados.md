@@ -19,6 +19,8 @@ GROUP BY 2,3 order by 1
 select osm_id, jtags from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
 select distinct jtags->>'addr:street' from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
 
+select distinct  (regexp_split_to_array(jtags->>'addr:street', '(\s+\-\s+)|(\s*,\s*)'))[1] as x from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
+select distinct  substring(jtags->>'addr:housenumber' from '^\d+') as x from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street'; -- sistema numerico convencional
 ```
 
 Nota: o percentual de casos sem rua eh da ordem de 0,2% portanto nao vale tentar resgatar a rua do ponto.<br/> Query de contagem: `select count(*) from osm_point where jtags?'addr:housenumber' and not (jtags?'addr:street')`.
