@@ -14,6 +14,11 @@ FROM osm_point p INNER JOIN osm_city c
 WHERE p.jtags?'addr:housenumber' and p.jtags?'addr:street'
 GROUP BY 2,3 order by 1
 ;
+-- apenas uma cadade, por exemplo POA:
+
+select osm_id, jtags from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
+select distinct jtags->>'addr:street' from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
+
 ```
 
 Nota: o percentual de casos sem rua eh da ordem de 0,2% portanto nao vale tentar resgatar a rua do ponto.<br/> Query de contagem: `select count(*) from osm_point where jtags?'addr:housenumber' and not (jtags?'addr:street')`.
