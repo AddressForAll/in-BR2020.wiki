@@ -5,7 +5,15 @@ As entradas sao um intermediario entre o dado da preservacao digital e o dado fi
 ## Entradas prontas OSM
 ```sql
 select count(*) from osm_point where jtags?'addr:housenumber' and jtags?'addr:street';
--- falta fragmentar por municipio
+-- select count(*) from optim.jurisdiction where isolabel_ext like 'BR-__-%';
+-- revisar como foi obtida a tabela osm_city a partir de optim.jurisdiction
+-- revisar como foi obtido osm_point ja com jurisdiction_osm_id e jtags
+SELECT count(*) as n, c.isolabel_ext city, p.jurisdiction_osm_id 
+FROM osm_point p INNER JOIN osm_city c
+  ON  c.osm_id=p.jurisdiction_osm_id
+WHERE p.jtags?'addr:housenumber' and p.jtags?'addr:street'
+GROUP BY 2,3 order by 1
+;
 ```
 
 Nota: o percentual de casos sem rua eh da ordem de 0,2% portanto nao vale tentar resgatar a rua do ponto.<br/> Query de contagem: `select count(*) from osm_point where jtags?'addr:housenumber' and not (jtags?'addr:street')`.
