@@ -8,14 +8,16 @@ select count(*) from osm_point where jtags?'addr:housenumber' and jtags?'addr:st
 -- select count(*) from optim.jurisdiction where isolabel_ext like 'BR-__-%';
 -- revisar como foi obtida a tabela osm_city a partir de optim.jurisdiction
 -- revisar como foi obtido osm_point ja com jurisdiction_osm_id e jtags
-SELECT count(*) as n, c.isolabel_ext city, p.jurisdiction_osm_id 
+SELECT count(*) as n, count(*) FILTER (WHERE p.jtags->>'addr:housenumber' !~ '^\d+$') as n_notnumber,
+       c.isolabel_ext city, p.jurisdiction_osm_id 
 FROM osm_point p INNER JOIN osm_city c
   ON  c.osm_id=p.jurisdiction_osm_id
 WHERE p.jtags?'addr:housenumber' and p.jtags?'addr:street'
-GROUP BY 2,3 order by 1
+GROUP BY 3,4 
+ORDER BY 1 desc
 ;
--- apenas uma cadade, por exemplo POA:
 
+-- Analisando apenas uma cadade, por exemplo POA:
 select osm_id, jtags from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
 select distinct jtags->>'addr:street' from osm_point where jurisdiction_osm_id=242397 AND jtags?'addr:housenumber' AND jtags?'addr:street';
 
